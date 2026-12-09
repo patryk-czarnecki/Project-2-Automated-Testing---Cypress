@@ -1,10 +1,14 @@
-const { defineConfig } = require("cypress");
+const { defineConfig } = require('cypress');
+const { startShop } = require('./demo/shop');
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: 'https://skleptest.pl',
-    setupNodeEvents(on, config) {
-      // implement node event listeners here
+    async setupNodeEvents(on, config) {
+      const shop = await startShop();
+      config.baseUrl = shop.url;
+      on('task', { resetShop: shop.reset });
+      if (!config.isInteractive) on('after:run', () => { shop.close(); });
+      return config;
     },
   },
 });
