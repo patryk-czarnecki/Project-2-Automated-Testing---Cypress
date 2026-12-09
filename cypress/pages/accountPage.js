@@ -12,6 +12,17 @@ export const accountPage = {
     });
   },
 
+  expectGuest() {
+    cy.visit('/account');
+    cy.get('[data-cy="login"]').should('be.visible');
+    cy.get('[data-cy="member-email"]').should('not.exist');
+  },
+
+  expectError(message) {
+    cy.get('[role=alert]').should('be.visible').and('have.text', message);
+    this.expectGuest();
+  },
+
   expectMember(email) {
     cy.location('pathname').should('eq', '/account');
     cy.get('[data-cy="member-email"]').should('be.visible').and('have.text', email);
