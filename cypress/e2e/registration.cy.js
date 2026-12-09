@@ -1,26 +1,24 @@
-import RegistrationPage from '../pages/registrationPage';
-import HomePage from '../pages/homePages';
-import data from '../fixtures/example.json';
+import { accountPage } from '../pages/accountPage';
+import { member, newUser } from '../fixtures/accounts.json';
 
-const registrationPage = new RegistrationPage();
-const homePage = new HomePage();
-
-describe('User Registration', () => {
-  it('should register a new user with valid data', () => {
-    cy.visit('/');
-    homePage.goToRegistration();
-    registrationPage.fillEmail(data.registration.valid.email);
-    registrationPage.fillPassword(data.registration.valid.password);
-    registrationPage.submit();
-    cy.contains(data.registration.valid.successMessage).should('be.visible');
+describe('Registration', () => {
+  it('creates an account that can sign in again after logout', () => {
+    accountPage.visit();
+    accountPage.submit('register', newUser.email, newUser.password);
+    accountPage.expectMember(newUser.email);
+    cy.get('[data-cy="logout"]').click();
+    accountPage.expectGuest();
+    accountPage.submit('login', newUser.email, newUser.password);
+    accountPage.expectMember(newUser.email);
   });
 
-  it('should show error for existing email', () => {
-    cy.visit('/');
-    homePage.goToRegistration();
-    registrationPage.fillEmail(data.registration.existingEmail.email);
-    registrationPage.fillPassword(data.registration.existingEmail.password);
-    registrationPage.submit();
-    cy.contains(data.registration.existingEmail.errorMessage).should('be.visible');
+  it('rejects a duplicate email and preserves the original credentials', () => {
+    accountPage.visit();
+    accountPage.submit('register', member.email, newUser.password);
+    accountPage.expectError('Email already registered.');
+    accountPage.submit('login', member.email, newUser.password);
+    accountPage.expectError('Invalid credentials.');
+    accountPage.submit('login', member.email, member.password);
+    accountPage.expectMember(member.email);
   });
 });

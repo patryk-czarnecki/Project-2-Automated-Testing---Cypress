@@ -1,16 +1,16 @@
 {
-  "name": "project2-cypress",
+  "name": "local-shop-cypress",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "Cypress E2E tests for a local shop simulator",
   "scripts": {
-    "open": "npx cypress open",
-    "test": "npx cypress run"
+    "open": "cypress open",
+    "test": "cypress run"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "engines": {
+    "node": "^24.0.0"
+  },
   "devDependencies": {
-    "cypress": "^13.13.2"
+    "cypress": "16.5.1"
   }
 }

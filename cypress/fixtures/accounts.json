@@ -1,0 +1,4 @@
+{
+  "member": { "email": "member@example.test", "password": "Sample-member-24" },
+  "newUser": { "email": "reader@example.test", "password": "Sample-reader-42" }
+}
