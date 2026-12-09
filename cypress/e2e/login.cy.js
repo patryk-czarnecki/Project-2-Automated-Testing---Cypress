@@ -18,7 +18,7 @@ describe('Login', () => {
   ];
 
   for (const [reason, email, password, message] of rejected) {
-    it(`keeps the visitor signed out for a ${reason}`, () => {
+    it(`keeps the visitor signed out (${reason})`, () => {
       accountPage.visit();
       accountPage.submit('login', email, password);
       accountPage.expectError(message);
