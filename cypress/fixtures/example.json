@@ -1,39 +1,39 @@
 {
   "registration": {
     "valid": {
-      "email": "testowyemail@gmail.com",
-      "password": "Testowehaslo1@",
+      "email": "fixture-1@example.test",
+      "password": "Demo-only-1!!",
       "successMessage": "Hello testowyemail"
     },
     "existingEmail": {
-      "email": "testowyemail@gmail.com",
-      "password": "testowehaslo1@",
+      "email": "fixture-1@example.test",
+      "password": "Demo-only-2!!",
       "errorMessage": "An account is already registered with your email address."
     }
   },
   "login": {
     "valid": {
-      "email": "testowyemail@gmail.com",
-      "password": "testowehaslo1@",
+      "email": "fixture-1@example.test",
+      "password": "Demo-only-2!!",
       "successMessage": "Hello testowyemail"
     },
     "invalidPassword": {
-      "email": "testowyemail@gmail.com",
-      "password": "nieprawidlowehaslo",
+      "email": "fixture-1@example.test",
+      "password": "Demo-only-3!!",
       "errorMessage": "Error: The password you entered for the username testowyemail@gmail.com is incorrect."
     },
     "nonExistentEmail": {
-      "email": "nieistniejacyemail@gmail.com",
-      "password": "testowehaslo1@",
+      "email": "fixture-2@example.test",
+      "password": "Demo-only-2!!",
       "errorMessage": "Error: A user could not be found with this email address."
     },
     "emptyEmail": {
       "email": "",
-      "password": "testowehaslo1@",
+      "password": "Demo-only-2!!",
       "errorMessage": "Error: Username is required."
     },
     "emptyPassword": {
-      "email": "testowyemail@gmail.com",
+      "email": "fixture-1@example.test",
       "password": "",
       "errorMessage": "Error: The password field is empty."
     }
